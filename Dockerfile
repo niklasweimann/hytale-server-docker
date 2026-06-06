@@ -19,14 +19,22 @@ RUN wget https://downloader.hytale.com/hytale-downloader.zip \
 # Create a data directory for persistent files
 RUN mkdir -p /hytale/data
 
+# Create a non-root user and group
+RUN groupadd -g 1000 hytale && \
+    useradd -u 1000 -g hytale -s /bin/bash hytale && \
+    chown -R hytale:hytale /hytale
+
 # Copy the entrypoint script
-COPY entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh
+COPY --chown=hytale:hytale entrypoint.sh /hytale/entrypoint.sh
+RUN chmod +x /hytale/entrypoint.sh
 
 # Expose Hytale default port (QUIC over UDP)
 EXPOSE 5520/udp
 
+# Switch to non-root user
+USER hytale
+
 # Set volume for persistence
 VOLUME /hytale/data
 
-ENTRYPOINT ["/entrypoint.sh"]
+ENTRYPOINT ["/hytale/entrypoint.sh"]

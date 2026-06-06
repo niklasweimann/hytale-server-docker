@@ -36,6 +36,13 @@ A Dockerized Hytale server setup that follows the official [Hytale Server Manual
 ### Persistence
 Server files, world data, and configurations are stored in the `./hytale-data` directory on your host machine.
 
+> [!NOTE]
+> The container runs as a non-root user `hytale` (UID/GID 1000) for security. On Linux host systems, you should ensure that the `./hytale-data` directory has the correct permissions:
+> ```bash
+> mkdir -p hytale-data
+> sudo chown -R 1000:1000 hytale-data
+> ```
+
 ### Environment Variables
 You can modify these in `docker-compose.yml`:
 - `JAVA_OPTS`: Customize JVM memory settings (default: `-Xmx4G -Xms4G`).
