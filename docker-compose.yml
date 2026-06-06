@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  hytale-server:
+    build: .
+    container_name: hytale-server
+    stdin_open: true # Allows interaction (for auth and console commands)
+    tty: true        # Required for interactive terminal
+    ports:
+      - "5520:5520/udp"
+    volumes:
+      - ./hytale-data:/hytale/data
+    environment:
+      - JAVA_OPTS=-Xmx4G -Xms4G
+    restart: unless-stopped
